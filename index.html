@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>מדריך משתמש | Aviv Archidesign Suite</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Frank+Ruhl+Libre:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a2b3c;
+  --gold: #c8a96e;
+  --gold-light: #e8d4a8;
+  --bg: #f5f0e8;
+  --card: #ffffff;
+  --text: #2d3436;
+  --muted: #7f8c8d;
+  --border: #e0d8cc;
+  --accent: #b58d67;
+  --green: #27ae60;
+  --purple: #8e44ad;
+  --red: #d63031;
+  --blue: #2980b9;
+  --orange: #e67e22;
+  --sidebar-w: 280px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Heebo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar-w);
+  background: var(--navy);
+  position: fixed;
+  top: 0; right: 0; bottom: 0;
+  overflow-y: auto;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+}
+.sidebar-logo {
+  padding: 28px 24px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+.sidebar-logo .logo-en {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 300;
+  font-size: 16px;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+.sidebar-logo .logo-sub {
+  font-size: 10px;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 1.5px;
+  margin-top: 3px;
+}
+.sidebar-logo .guide-badge {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-top: 6px;
+  letter-spacing: 1px;
+}
+.nav-section {
+  padding: 16px 0 6px;
+}
+.nav-section-label {
+  font-size: 9px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.25);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0 24px 8px;
+}
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 24px;
+  font-size: 12px;
+  color: rgba(255,255,255,0.6);
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+  border-right: 3px solid transparent;
+}
+.nav-item:hover { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.9); }
+.nav-item.active { background: rgba(200,169,110,0.15); color: var(--gold); border-right-color: var(--gold); }
+.nav-item .nav-icon { font-size: 14px; width: 18px; text-align: center; }
+.nav-item .nav-badge { margin-right: auto; background: var(--gold); color: var(--navy); font-size: 8px; font-weight: 800; padding: 1px 6px; border-radius: 8px; }
+
+/* ── Main content ── */
+.main {
+  margin-right: var(--sidebar-w);
+  flex: 1;
+  min-height: 100vh;
+}
+
+/* ── Hero ── */
+.hero {
+  background: var(--navy);
+  padding: 60px 60px 50px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -80px; left: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(200,169,110,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--gold);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hero-title {
+  font-family: 'Frank Ruhl Libre', serif;
+  font-weight: 300;
+  font-size: 42px;
+  color: white;
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero-title strong { color: var(--gold); font-weight: 700; }
+.hero-subtitle {
+  font-size: 14px;
+  color: rgba(255,255,255,0.45);
+  margin-bottom: 32px;
+  font-weight: 300;
+}
+.hero-modules {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.hero-module {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(200,169,110,0.3);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.hero-module span { font-size: 15px; }
+
+/* ── Content sections ── */
+.content { padding: 48px 60px; }
+
+.module-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 2px solid var(--border);
+}
+.module-icon-wrap {
+  width: 56px; height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  flex-shrink: 0;
+}
+.module-title { font-family: 'Frank Ruhl Libre', serif; font-size: 28px; font-weight: 400; color: var(--navy); }
+.module-desc { font-size: 13px; color: var(--muted); margin-top: 4px; line-height: 1.6; }
+
+.section-title {
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--navy);
+  letter-spacing: 0.5px;
+  margin: 28px 0 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+/* ── Feature cards ── */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.feature-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 16px 18px;
+  transition: box-shadow 0.2s;
+}
+.feature-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.08); }
+.feature-card-icon { font-size: 20px; margin-bottom: 8px; }
+.feature-card-title { font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+.feature-card-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ── Steps ── */
+.steps { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+.step {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.step-num {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+.step-content { flex: 1; }
+.step-title { font-size: 12px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.step-desc { font-size: 11px; color: var(--muted); line-height: 1.6; }
+
+/* ── Pills / tags ── */
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  margin: 2px;
+}
+.pill-gold { background: var(--gold-light); color: var(--accent); }
+.pill-green { background: #d5f5e3; color: #1e8449; }
+.pill-red { background: #fadbd8; color: var(--red); }
+.pill-blue { background: #d6eaf8; color: var(--blue); }
+.pill-purple { background: #e8daef; color: var(--purple); }
+.pill-orange { background: #fdebd0; color: var(--orange); }
+
+/* ── Table ── */
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  margin-bottom: 20px;
+  background: var(--card);
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.guide-table thead { background: var(--navy); }
+.guide-table thead th { padding: 10px 14px; text-align: right; color: var(--gold); font-size: 11px; font-weight: 700; }
+.guide-table tbody td { padding: 10px 14px; border-bottom: 1px solid #f0ece4; color: var(--text); vertical-align: top; line-height: 1.5; }
+.guide-table tbody tr:last-child td { border-bottom: none; }
+.guide-table tbody tr:hover td { background: #fafaf8; }
+
+/* ── Tip boxes ── */
+.tip {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.tip-icon { font-size: 18px; flex-shrink: 0; }
+.tip-green { background: #eafaf1; border-right: 3px solid var(--green); }
+.tip-gold  { background: #fdf6e8; border-right: 3px solid var(--gold); }
+.tip-blue  { background: #eaf4fd; border-right: 3px solid var(--blue); }
+.tip-purple{ background: #f4ecf7; border-right: 3px solid var(--purple); }
+
+/* ── Module separator ── */
+.module-sep {
+  height: 2px;
+  background: linear-gradient(to left, transparent, var(--border), transparent);
+  margin: 48px 0;
+}
+
+/* ── kbd ── */
+kbd {
+  background: var(--navy);
+  color: var(--gold);
+  border-radius: 4px;
+  padding: 2px 7px;
+  font-size: 10px;
+  font-family: monospace;
+  font-weight: 600;
+}
+
+/* ── TOC numbers ── */
+.toc-num { color: var(--gold); font-weight: 800; margin-left: 6px; }
+
+/* ── Print ── */
+@media print {
+  .sidebar { display: none; }
+  .main { margin-right: 0; }
+  .hero { padding: 30px; }
+  .content { padding: 24px; }
+}
+
+/* Scroll behavior */
+html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════ SIDEBAR ════════════════ -->
+<nav class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-en">Aviv Archidesign</div>
+    <div class="logo-sub">Architecture Management Suite</div>
+    <div class="guide-badge">מדריך משתמש</div>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">מבוא</div>
+    <a href="#overview" class="nav-item active"><span class="nav-icon">🏠</span> סקירה כללית</a>
+    <a href="#navigation" class="nav-item"><span class="nav-icon">🧭</span> ניווט בתוכנה</a>
+    <a href="#storage" class="nav-item"><span class="nav-icon">💾</span> אחסון וגיבוי</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">מודולים</div>
+    <a href="#tasks" class="nav-item"><span class="nav-icon">🗂️</span> ניהול משימות <span class="nav-badge">ראשי</span></a>
+    <a href="#categories" class="nav-item"><span class="nav-icon">📂</span> קטגוריות</a>
+    <a href="#consultants" class="nav-item"><span class="nav-icon">👷</span> יועצים</a>
+    <a href="#employees" class="nav-item"><span class="nav-icon">👤</span> עובדים</a>
+    <a href="#meetings" class="nav-item"><span class="nav-icon">📋</span> סיכומי פגישות</a>
+    <a href="#projects" class="nav-item"><span class="nav-icon">📊</span> ניהול פרויקטים</a>
+    <a href="#hours" class="nav-item"><span class="nav-icon">⏱️</span> דיווח שעות</a>
+    <a href="#supervision" class="nav-item"><span class="nav-icon">🔍</span> פיקוח</a>
+    <a href="#quantities" class="nav-item"><span class="nav-icon">📐</span> כמויות</a>
+  </div>
+
+  <div class="nav-section">
+    <div class="nav-section-label">כלים</div>
+    <a href="#print" class="nav-item"><span class="nav-icon">🖨️</span> הדפסה</a>
+    <a href="#filters" class="nav-item"><span class="nav-icon">🔍</span> סינון ומיון</a>
+    <a href="#settings" class="nav-item"><span class="nav-icon">⚙️</span> הגדרות</a>
+  </div>
+</nav>
+
+<!-- ════════════════ MAIN ════════════════ -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-eyebrow">מדריך מלא למשתמש · גרסה 2026</div>
+  <div class="hero-title">Aviv Archidesign<br><strong>Suite</strong></div>
+  <div class="hero-subtitle">פלטפורמת ניהול משרד אדריכלות — משימות, פרויקטים, פיקוח וכמויות</div>
+  <div class="hero-modules">
+    <div class="hero-module"><span>🗂️</span> ניהול משימות</div>
+    <div class="hero-module"><span>📊</span> ניהול פרויקטים</div>
+    <div class="hero-module"><span>🔍</span> פיקוח</div>
+    <div class="hero-module"><span>📐</span> כמויות</div>
+    <div class="hero-module"><span>⏱️</span> דיווח שעות</div>
+    <div class="hero-module"><span>💾</span> IndexedDB</div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: OVERVIEW -->
+<!-- ══════════════════════════════════════════ -->
+<section id="overview">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#1a2b3c;">🏠</div>
+    <div>
+      <div class="module-title">סקירה כללית</div>
+      <div class="module-desc">Aviv Archidesign Suite היא תוכנת ניהול משרד אדריכלות הפועלת ישירות בדפדפן, ללא צורך בהתקנה או שרת. כל הנתונים נשמרים מקומית ב-IndexedDB של הדפדפן.</div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">🗂️</div>
+      <div class="feature-card-title">ניהול משימות</div>
+      <div class="feature-card-desc">מעקב מלא אחר משימות לפי פרויקט, בניין, דירה, יועצים ועובדים. מערכת קטגוריות היררכית, הערות, תאריכי יעד ואיתותי חריגה.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📊</div>
+      <div class="feature-card-title">ניהול פרויקטים</div>
+      <div class="feature-card-desc">ניהול לקוחות, תשלומים, שלבי עבודה, לוח Gantt, יומן ואנשי קשר לכל פרויקט.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">⏱️</div>
+      <div class="feature-card-title">דיווח שעות</div>
+      <div class="feature-card-desc">מעקב שעות עבודה לפי עובד ותאריך, כולל טווח שעות, תעריף שעתי וחישוב עלות. שיוך לכל משימה.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔍</div>
+      <div class="feature-card-title">פיקוח</div>
+      <div class="feature-card-desc">מעקב ביקורי פיקוח, דוחות שטח, סטטוס ביצוע ותיעוד ממצאים לפי פרויקט.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📐</div>
+      <div class="feature-card-title">כמויות</div>
+      <div class="feature-card-desc">חישוב כמויות עבודה לפי פרויקט, כולל פירוט סעיפים, מחירים ואומדנים.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">💾</div>
+      <div class="feature-card-title">אחסון IndexedDB</div>
+      <div class="feature-card-desc">כל הנתונים נשמרים ב-IndexedDB — ללא מגבלת 5MB של localStorage. נפח כמעט בלתי מוגבל (עשרות GB).</div>
+    </div>
+  </div>
+
+  <div class="tip tip-gold">
+    <div class="tip-icon">💡</div>
+    <div>התוכנה היא קובץ HTML יחיד — שמור אותו בתיקייה מוגנת. הנתונים נשמרים בדפדפן, <strong>לא</strong> בקובץ עצמו. בצע גיבוי JSON קבוע!</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: NAVIGATION -->
+<!-- ══════════════════════════════════════════ -->
+<section id="navigation">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#2980b9;">🧭</div>
+    <div>
+      <div class="module-title">ניווט בתוכנה</div>
+      <div class="module-desc">התוכנה מורכבת ממספר מודולים. המעבר ביניהם נעשה דרך סרגל הניווט העליון.</div>
+    </div>
+  </div>
+
+  <table class="guide-table">
+    <thead><tr><th>כפתור בניווט</th><th>מה הוא פותח</th><th>שימוש עיקרי</th></tr></thead>
+    <tbody>
+      <tr><td>🗂️ <strong>ניהול משימות</strong></td><td>מודול משימות האדריכלות</td><td>יומיומי — מעקב משימות לפי פרויקט</td></tr>
+      <tr><td>📊 <strong>ניהול פרויקט</strong></td><td>כרטיס פרויקט מפורט</td><td>לקוחות, תשלומים, שלבים</td></tr>
+      <tr><td>🔍 <strong>פיקוח אדריכלי</strong></td><td>מודול פיקוח</td><td>תיעוד ביקורי פיקוח</td></tr>
+      <tr><td>📐 <strong>כמויות</strong></td><td>מחשבון כמויות</td><td>אומדן ותמחור</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">פרויקט פעיל</div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
+    הפרויקט הפעיל מוצג בסרגל הצד ימין. לחיצה על שם פרויקט בסרגל מחליפה את הפרויקט הפעיל בכל מודולי התוכנה. שם הפרויקט הנוכחי מוצג תמיד בפינה הימנית-עליונה.
+  </p>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: STORAGE -->
+<!-- ══════════════════════════════════════════ -->
+<section id="storage">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#27ae60;">💾</div>
+    <div>
+      <div class="module-title">אחסון וגיבוי</div>
+      <div class="module-desc">כל הנתונים נשמרים ב-IndexedDB של הדפדפן — ללא מגבלה מעשית של גודל.</div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">🗄️</div>
+      <div class="feature-card-title">IndexedDB</div>
+      <div class="feature-card-desc">מסד נתונים מקומי בדפדפן. 3 מסדים: משימות, פרויקטים וכמויות — כולם מוגנים.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📥</div>
+      <div class="feature-card-title">גיבוי ידני</div>
+      <div class="feature-card-desc">הגדרות → "💾 גיבוי עכשיו" — מוריד קובץ JSON עם שם הפרויקט ותאריך. שמור בענן!</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔄</div>
+      <div class="feature-card-title">גיבוי אוטומטי</div>
+      <div class="feature-card-desc">הפעל בהגדרות. קובץ גיבוי יורד אוטומטית כל 5/10/20/50 שינויים (לפי בחירה).</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📊</div>
+      <div class="feature-card-title">מד ניצול</div>
+      <div class="feature-card-desc">הגדרות → מד צבעוני של גודל הנתונים. מציג פרויקטים, משימות, הערות בזמן אמת.</div>
+    </div>
+  </div>
+
+  <div class="tip tip-green">
+    <div class="tip-icon">✅</div>
+    <div><strong>שגרת גיבוי מומלצת:</strong> הפעל גיבוי אוטומטי כל 10 שינויים + שמור את קובץ ה-JSON בתיקיית Dropbox / OneDrive / Google Drive. במקרה של מחיקת cache בדפדפן — יש לך עותק.</div>
+  </div>
+
+  <div class="tip tip-blue">
+    <div class="tip-icon">ℹ️</div>
+    <div><strong>ייבוא גיבוי:</strong> ניהול משימות → הגדרות תצוגה → "טען גיבוי JSON". כל הנתונים ייטענו מיידית.</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: TASKS MODULE -->
+<!-- ══════════════════════════════════════════ -->
+<section id="tasks">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#c8a96e;">🗂️</div>
+    <div>
+      <div class="module-title">ניהול משימות</div>
+      <div class="module-desc">הלב של התוכנה. מעקב מלא אחר כל משימות הפרויקט — מהגדרת משימה ועד קבלת אישור יועץ.</div>
+    </div>
+  </div>
+
+  <div class="section-title">לשוניות ראשיות</div>
+  <table class="guide-table">
+    <thead><tr><th>לשונית</th><th>תוכן</th><th>הערות</th></tr></thead>
+    <tbody>
+      <tr><td>✅ <strong>משימות פעילות</strong></td><td>כל המשימות שטרם בוצעו</td><td>ברירת מחדל</td></tr>
+      <tr><td>⏰ <strong>חריגה מהיעד</strong></td><td>משימות שתאריך היעד עבר ולא בוצעו</td><td>Badge אדום עם ספירה</td></tr>
+      <tr><td>📨 <strong>ממתין לאישור יועץ</strong></td><td>משימות שהועברו ליועץ וממתינות לאישורו</td><td>Badge סגול</td></tr>
+      <tr><td>📦 <strong>ארכיון (בוצע)</strong></td><td>משימות שסומנו "בוצע"</td><td>ניתן לחפש ולסנן</td></tr>
+      <tr><td>📋 <strong>סיכומי פגישות</strong></td><td>פגישות שהוזנו לפרויקט</td><td>ניתן לקשר משימות לפגישה</td></tr>
+      <tr><td>🗂️ <strong>ניהול קטגוריות</strong></td><td>הגדרת קטגוריות ותתי קטגוריות</td><td>ראה פרק קטגוריות</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">הוספת משימה</div>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">תיאור משימה</div>
+        <div class="step-desc">הכנס תיאור ברור של המשימה. שדה חובה.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">פרטי מיקום</div>
+        <div class="step-desc">בניין / דירה / קומה — לסינון ולהדפסה מסודרת לפי מיקום.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">יועצים</div>
+        <div class="step-desc">בחר יועצים רלוונטיים מהרשימה. ניתן לבחור כמה. אלה יופיעו בהדפסה המסוננת.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">דחיפות ותאריך יעד</div>
+        <div class="step-desc"><span class="pill pill-red">דחוף</span> <span class="pill pill-orange">בינוני</span> <span class="pill pill-green">רגיל</span> — לחיצה על הpill מחזורת. תאריך יעד מציג ⏰ כשעבר.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-content">
+        <div class="step-title">קטגוריה ואחראי</div>
+        <div class="step-desc">שייך לקטגוריה (אופציונלי) ובחר עובד אחראי מרשימת העובדים.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-content">
+        <div class="step-title">לחץ "הוסף"</div>
+        <div class="step-desc">המשימה נוספת מיידית לקטגוריה שנבחרה.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip tip-gold">
+    <div class="tip-icon">⚡</div>
+    <div><strong>טיפ מהיר:</strong> לחיצה על כפתור <kbd>+ משימה</kbd> בכותרת קטגוריה — בוחרת אוטומטית את הקטגוריה, גוללת לשורת הוספה ומקדת את שדה התיאור.</div>
+  </div>
+
+  <div class="section-title">עמודות הטבלה</div>
+  <table class="guide-table">
+    <thead><tr><th>עמודה</th><th>תפקיד</th><th>אינטרקציה</th></tr></thead>
+    <tbody>
+      <tr><td>📝 תיאור משימה</td><td>תיאור חופשי</td><td>לחיצה → עריכה inline</td></tr>
+      <tr><td>🏢 בניין</td><td>מיקום בפרויקט</td><td>לחיצה → עריכה inline</td></tr>
+      <tr><td>🚪 דירה / קומה</td><td>פרטי מיקום</td><td>לחיצה → עריכה inline</td></tr>
+      <tr><td>👷 יועצים</td><td>יועצים רלוונטיים</td><td>לחיצה → תפריט בחירה</td></tr>
+      <tr><td>🔴 דחיפות</td><td>דחוף / בינוני / רגיל</td><td>לחיצה → מחזור אוטומטי</td></tr>
+      <tr><td>📅 פתיחה / יעד</td><td>תאריך פתיחה + יעד</td><td>לחיצה → בורר תאריך</td></tr>
+      <tr><td>💬 הערות</td><td>הערות ועדכוני שטח</td><td>לחיצה → פאנל הערות</td></tr>
+      <tr><td>✅ סטטוס</td><td>טרם / בעבודה / בוצע</td><td>תפריט dropdown</td></tr>
+      <tr><td>🗂️ קטגוריה</td><td>שיוך לקטגוריה</td><td>לחיצה → popup בחירה</td></tr>
+      <tr><td>📨 יועץ</td><td>העברה ואישור יועץ</td><td>כפתורי פעולה</td></tr>
+      <tr><td>👤 אחראי</td><td>עובד אחראי</td><td>לחיצה → בחירת עובד</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">סטטוסים וזרימת עבודה</div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">⏳</div>
+      <div class="feature-card-title">טרם התחיל</div>
+      <div class="feature-card-desc">סטטוס ראשוני. המשימה מחכה לטיפול.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔄</div>
+      <div class="feature-card-title">בעבודה</div>
+      <div class="feature-card-desc">הוחל בטיפול. מוצגת בכחול.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">✅</div>
+      <div class="feature-card-title">בוצע</div>
+      <div class="feature-card-desc">עוברת לארכיון. ניתן לשחזר.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📨</div>
+      <div class="feature-card-title">הועבר ליועץ</div>
+      <div class="feature-card-desc">לחץ "הועבר ליועץ" → עובר ללשונית "ממתין לאישור".</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">✅📨</div>
+      <div class="feature-card-title">טיפל / אישר יועץ</div>
+      <div class="feature-card-desc">לחץ "טיפל" לאחר אישור. מוצג ✅ טופל.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">⏰</div>
+      <div class="feature-card-title">חריגה מהיעד</div>
+      <div class="feature-card-desc">תאריך יעד עבר ולא בוצע. ⏰ אדום. מופיע בלשונית ייעודית.</div>
+    </div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: CATEGORIES -->
+<!-- ══════════════════════════════════════════ -->
+<section id="categories">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#8e44ad;">📂</div>
+    <div>
+      <div class="module-title">מערכת קטגוריות</div>
+      <div class="module-desc">ארגון משימות בהיררכיה עד 3 רמות עומק. כל קטגוריה מקבלת צבע ייחודי המוצג בטבלה ובהדפסה.</div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">🗂️</div>
+      <div class="feature-card-title">ניהול קטגוריות</div>
+      <div class="feature-card-desc">לשונית "🗂️ ניהול קטגוריות" → הוסף / שנה שם / שנה צבע / מחק / סדר מחדש.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">⚡</div>
+      <div class="feature-card-title">קטגוריות מובנות</div>
+      <div class="feature-card-desc">כפתור "⚡ טען קטגוריות מובנות" — טוען 5 שלבי אדריכלות מוכנים עם תתי קטגוריות.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">▼</div>
+      <div class="feature-card-title">כיווץ / פתיחה</div>
+      <div class="feature-card-desc">לחיצה על כותרת קטגוריה → מכווץ / פותח. קטגוריות ריקות מתכווצות אוטומטית.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">👁</div>
+      <div class="feature-card-title">הסתרת קטגוריות</div>
+      <div class="feature-card-desc">כפתור "👁 תצוגת קטגוריות" → סמן/בטל קטגוריות שלמות מהתצוגה. נשמר לפי פרויקט.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">+ משימה</div>
+      <div class="feature-card-title">הוספה מהירה</div>
+      <div class="feature-card-desc">כל כותרת קטגוריה מכילה כפתור "→ + משימה" שממקד ישירות לשדה ההוספה.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🏷️</div>
+      <div class="feature-card-title">Badge קטגוריה</div>
+      <div class="feature-card-desc">כל שורת משימה מציגה תג צבעוני של הקטגוריה. לחיצה → שינוי קטגוריה.</div>
+    </div>
+  </div>
+
+  <div class="section-title">קטגוריות אדריכלות מובנות</div>
+  <table class="guide-table">
+    <thead><tr><th>קטגוריה</th><th>תתי קטגוריות</th></tr></thead>
+    <tbody>
+      <tr><td><span class="pill pill-blue">קונספט</span></td><td>ניתוח אתר, פרוגרמה ושטחים, תכנון ראשוני, תוצרים ואישורים</td></tr>
+      <tr><td><span class="pill pill-gold">תכנון לקראת היתר</span></td><td>בסיס לתכנון, תכנון מפורט, חזיתות וחתכים, אישורים</td></tr>
+      <tr><td><span class="pill pill-green">תיאום יועצים</span></td><td>תיאום ראשוני, מערכות וקונסטרוקציה</td></tr>
+      <tr><td><span class="pill pill-orange">בקשה להיתר</span></td><td>תנאי סף, בקרה מרחבית, בקרת תכן</td></tr>
+      <tr><td><span class="pill pill-purple">מכרז וביצוע</span></td><td>סט למכרז, פיקוח עליון</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: CONSULTANTS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="consultants">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#16a085;">👷</div>
+    <div>
+      <div class="module-title">ניהול יועצים</div>
+      <div class="module-desc">ניהול רשימת יועצים, שיוך למשימות ומעקב אחר העברה ואישור.</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">הגדרת יועצים</div>
+        <div class="step-desc">הגדרות → ניהול יועצים → הוסף / מחק יועצים מהרשימה הגלובלית.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">שיוך יועצים למשימה</div>
+        <div class="step-desc">בעמודת "יועצים" בטבלה — לחץ להציג popup, בחר יועצים רלוונטיים.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">העברה ליועץ</div>
+        <div class="step-desc">לחץ "📨 הועבר ליועץ" — המשימה עוברת ללשונית "ממתין לאישור יועץ" עם תאריך שליחה.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-content">
+        <div class="step-title">אישור טיפול</div>
+        <div class="step-desc">לחץ "✅ טיפל" לאחר שהיועץ אישר. המשימה מוצגת כ-✅ טופל.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip tip-blue">
+    <div class="tip-icon">🖨️</div>
+    <div><strong>הדפסה לפי יועץ:</strong> שורת הפילטרים → "יועצים להדפסה" (dropdown) → בחר יועצים → לחץ "הדפס". רק משימות עם אותם יועצים יוצגו.</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: EMPLOYEES -->
+<!-- ══════════════════════════════════════════ -->
+<section id="employees">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#e67e22;">👤</div>
+    <div>
+      <div class="module-title">ניהול עובדים ופרופיל</div>
+      <div class="module-desc">הגדרת עובדים, פרופיל אישי עם כל המשימות, וסנכרון גיבויים מתוכנות עובדים.</div>
+    </div>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">👤</div>
+      <div class="feature-card-title">ניהול עובדים</div>
+      <div class="feature-card-desc">הגדרות → ניהול עובדים → הוסף / ערוך / מחק עובדים. שמות מופיעים כ-autocomplete בטופס המשימה.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📊</div>
+      <div class="feature-card-title">פרופיל עובד</div>
+      <div class="feature-card-desc">לחץ על שם עובד בסרגל → פרופיל מלא: כרטיסי סיכום, טבלת משימות, סינון לפי סטטוס/דחיפות.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">⏰</div>
+      <div class="feature-card-title">חריגות בפרופיל</div>
+      <div class="feature-card-desc">משימות שחרגו מהיעד מוצגות בראש הטבלה עם רקע אדום ואייקון ⏰.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">↗️</div>
+      <div class="feature-card-title">מעבר לפרויקט</div>
+      <div class="feature-card-desc">לחיצה על שורת משימה בפרופיל → מעבר ישיר לפרויקט הרלוונטי.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔗</div>
+      <div class="feature-card-title">סנכרון עובדים</div>
+      <div class="feature-card-desc">כפתור "🔗 סנכרון עובדים" בסרגל → ייבוא גיבוי JSON מתוכנת העובד ומיזוגה לפרויקט הראשי.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">💬</div>
+      <div class="feature-card-title">ספירת הערות</div>
+      <div class="feature-card-desc">בפרופיל עובד — עמודת "הערות" מציגה badge עם מספר הערות לכל משימה.</div>
+    </div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: MEETINGS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="meetings">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#1a5276;">📋</div>
+    <div>
+      <div class="module-title">סיכומי פגישות</div>
+      <div class="module-desc">תיעוד פגישות פרויקט וקישורן למשימות ספציפיות.</div>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-content">
+        <div class="step-title">פתח לשונית "📋 סיכומי פגישות"</div>
+        <div class="step-desc">מכיל רשימת כל הפגישות בפרויקט הפעיל.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-content">
+        <div class="step-title">הוסף פגישה חדשה</div>
+        <div class="step-desc">תאריך, נוכחים, נושאים ופרוטוקול חופשי.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-content">
+        <div class="step-title">קשר משימות לפגישה</div>
+        <div class="step-desc">בכל שורת משימה — לחץ כפתור "📋" לקשירה לפגישה. Badge הפגישה מוצג בעמודת הפעולות.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: PROJECTS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="projects">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#2980b9;">📊</div>
+    <div>
+      <div class="module-title">ניהול פרויקטים</div>
+      <div class="module-desc">כרטיס פרויקט מפורט עם לשוניות לניהול לקוחות, תשלומים, שלבי עבודה ועוד.</div>
+    </div>
+  </div>
+
+  <div class="section-title">לשוניות כרטיס פרויקט</div>
+  <table class="guide-table">
+    <thead><tr><th>לשונית</th><th>תוכן</th></tr></thead>
+    <tbody>
+      <tr><td>👥 <strong>אנשי קשר</strong></td><td>כרטיסי לקוח, קבלן, מהנדס, יועצים עם פרטים מלאים</td></tr>
+      <tr><td>📊 <strong>שלבי עבודה</strong></td><td>שלבי הפרויקט עם אחוזי התקדמות + לוח Gantt</td></tr>
+      <tr><td>💰 <strong>תשלומים</strong></td><td>שלבי תשלום, תוספות, מה שהתקבל ומה נשאר</td></tr>
+      <tr><td>💬 <strong>יומן</strong></td><td>רשומות יומן חופשיות לפי תאריך</td></tr>
+      <tr><td>✅ <strong>משימות</strong></td><td>משימות ספציפיות לפרויקט (נפרד ממשימות האדריכלות)</td></tr>
+      <tr><td>⏱️ <strong>דיווח שעות</strong></td><td>מעקב שעות עבודה, תעריפים ועלויות</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">כרטיסי לקוח / אנשי קשר</div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
+    כל איש קשר מגיע עם כרטיס מבנה: שם, טלפון, מייל, תפקיד וכתובת. ניתן לגרור ולסדר מחדש, להוסיף שדות חופשיים ולציין "איש קשר עיקרי".
+  </p>
+
+  <div class="section-title">לוח Gantt</div>
+  <p style="font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
+    בלשונית "שלבי עבודה" → לוח Gantt אוטומטי על בסיס תאריכי התחלה וסיום של כל שלב. ניתן להרחיב ולצמצם.
+  </p>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: HOURS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="hours">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#1a5276;">⏱️</div>
+    <div>
+      <div class="module-title">דיווח שעות עבודה</div>
+      <div class="module-desc">מעקב שעות עבודה לפי עובד, פרויקט ומשימה — כולל חישוב עלות אוטומטי.</div>
+    </div>
+  </div>
+
+  <div class="section-title">שדות הדיווח</div>
+  <table class="guide-table">
+    <thead><tr><th>שדה</th><th>תיאור</th><th>הערות</th></tr></thead>
+    <tbody>
+      <tr><td>📅 תאריך</td><td>תאריך העבודה</td><td>חובה</td></tr>
+      <tr><td>🕐 משעה</td><td>שעת התחלה</td><td>אופציונלי — מחשב שעות אוטומטית</td></tr>
+      <tr><td>🕔 עד שעה</td><td>שעת סיום</td><td>כולל עבודת לילה מעבר לחצות</td></tr>
+      <tr><td>⏱️ שעות</td><td>מספר שעות (חישוב אוטומטי או ידני)</td><td>חובה</td></tr>
+      <tr><td>👤 עובד</td><td>שם העובד</td><td>Autocomplete מרשימת העובדים + אנשי קשר</td></tr>
+      <tr><td>₪ לשעה</td><td>תעריף שעתי</td><td>נשמר לפי עובד — מוצע אוטומטית בפעם הבאה</td></tr>
+      <tr><td>📝 תיאור</td><td>מה בוצע</td><td>חובה</td></tr>
+      <tr><td>🔗 שיוך משימה</td><td>קישור לפרויקט פנימי / ממשימות האדריכלות</td><td>אופציונלי</td></tr>
+    </tbody>
+  </table>
+
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">💰</div>
+      <div class="feature-card-title">תצוגה מקדימה של עלות</div>
+      <div class="feature-card-desc">בזמן הזנת שעות ותעריף — מציג "💰 עלות משוערת: ₪X" מתחת לטופס.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📊</div>
+      <div class="feature-card-title">סיכום לפי עובד</div>
+      <div class="feature-card-desc">כרטיסי סיכום בראש הדף: סה"כ שעות, עלות כוללת, פירוט לכל עובד.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🔍</div>
+      <div class="feature-card-title">סינון</div>
+      <div class="feature-card-desc">סינון לפי עובד ולפי חודש. ספירת שעות + עלות מתעדכנת אוטומטית.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">🗑️</div>
+      <div class="feature-card-title">מחיקת דיווח</div>
+      <div class="feature-card-desc">לחץ 🗑️ בשורת הדיווח → אישור → נמחק.</div>
+    </div>
+  </div>
+
+  <div class="tip tip-green">
+    <div class="tip-icon">⚡</div>
+    <div><strong>תעריף אוטומטי:</strong> כשבוחרים עובד שדיווח בעבר — התעריף האחרון שלו מוצע אוטומטית בשדה "₪ לשעה".</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: PRINT -->
+<!-- ══════════════════════════════════════════ -->
+<section id="print">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#c8a96e;">🖨️</div>
+    <div>
+      <div class="module-title">הדפסה</div>
+      <div class="module-desc">מספר מצבי הדפסה עם בחירת כיוון ועיצוב מקצועי.</div>
+    </div>
+  </div>
+
+  <table class="guide-table">
+    <thead><tr><th>סוג הדפסה</th><th>כפתור</th><th>תוכן</th></tr></thead>
+    <tbody>
+      <tr><td>🖨️ הדפסה רגילה</td><td>"🖨️ הדפס"</td><td>טבלת משימות מסוננת לפי בניין</td></tr>
+      <tr><td>🗂️ לפי קטגוריות</td><td>"🗂️ הדפס לפי קטגוריות"</td><td>כותרות קטגוריה צבעוניות, תתי קטגוריות, סרגל סיכום</td></tr>
+      <tr><td>📋 הדפסת הערות</td><td>סרגל → "📋 הדפסת הערות"</td><td>כל ההערות לפי פרויקטים</td></tr>
+      <tr><td>📋 הערות לפי קטגוריות</td><td>במודל הערות → "🗂️ לפי קטגוריות"</td><td>הערות בחלוקה לקטגוריות</td></tr>
+    </tbody>
+  </table>
+
+  <div class="section-title">כיוון הדפסה</div>
+  <div class="feature-grid">
+    <div class="feature-card">
+      <div class="feature-card-icon">⬜</div>
+      <div class="feature-card-title">לרוחב (Landscape)</div>
+      <div class="feature-card-desc">ברירת מחדל. מתאים לטבלאות רחבות עם כל העמודות.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-card-icon">📄</div>
+      <div class="feature-card-title">לאורך (Portrait)</div>
+      <div class="feature-card-desc">מתאים לרשימות קצרות או הדפסת הערות מרובות.</div>
+    </div>
+  </div>
+
+  <div class="tip tip-gold">
+    <div class="tip-icon">💡</div>
+    <div>בחר יועצים בתפריט "יועצים להדפסה" לפני הדפסה — רק משימות הקשורות לאותם יועצים יוצגו.</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: FILTERS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="filters">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#7f8c8d;">🔍</div>
+    <div>
+      <div class="module-title">סינון ומיון</div>
+      <div class="module-desc">שורת סינון עשירה מעל הטבלה לצמצום תוצאות לפי כל קריטריון.</div>
+    </div>
+  </div>
+
+  <table class="guide-table">
+    <thead><tr><th>פילטר</th><th>אפשרויות</th></tr></thead>
+    <tbody>
+      <tr><td>בניין</td><td>כל הבניינים שהוזנו בפרויקט</td></tr>
+      <tr><td>קומה</td><td>כל הקומות שהוזנו</td></tr>
+      <tr><td>אחראי</td><td>כל העובדים שהוגדרו</td></tr>
+      <tr><td>דחיפות</td><td>דחוף / בינוני / רגיל</td></tr>
+      <tr><td>יועצים להדפסה</td><td>בחר אחד או יותר (dropdown עם גלילה)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="tip tip-blue">
+    <div class="tip-icon">ℹ️</div>
+    <div>כפתור "איפוס" מנקה את כל הפילטרים ומציג את כל המשימות מחדש.</div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SECTION: SETTINGS -->
+<!-- ══════════════════════════════════════════ -->
+<section id="settings">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#636e72;">⚙️</div>
+    <div>
+      <div class="module-title">הגדרות</div>
+      <div class="module-desc">התאמת התוכנה, ניהול עובדים/יועצים, גיבוי ומד אחסון.</div>
+    </div>
+  </div>
+
+  <table class="guide-table">
+    <thead><tr><th>הגדרה</th><th>תיאור</th></tr></thead>
+    <tbody>
+      <tr><td>🌙 מצב לילה</td><td>ממשק כהה לעבודה בתאורה נמוכה</td></tr>
+      <tr><td>🏢 שם המשרד</td><td>מוצג בכותרת ובהדפסות</td></tr>
+      <tr><td>👤 ניהול עובדים</td><td>הוסף / ערוך / מחק עובדים</td></tr>
+      <tr><td>👷 ניהול יועצים</td><td>הוסף / ערוך / מחק יועצים</td></tr>
+      <tr><td>💾 מד ניצול</td><td>פס התקדמות צבעוני של ניצול IndexedDB</td></tr>
+      <tr><td>🔄 גיבוי אוטומטי</td><td>הפעל + בחר תדירות (5/10/20/50 שינויים)</td></tr>
+      <tr><td>💾 גיבוי עכשיו</td><td>מוריד JSON מיידי עם תאריך בשם</td></tr>
+      <tr><td>📥 טען גיבוי</td><td>ייבוא קובץ JSON קיים</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<div class="module-sep"></div>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- SUPERVISION + QUANTITIES (brief) -->
+<!-- ══════════════════════════════════════════ -->
+<section id="supervision">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#d63031;">🔍</div>
+    <div>
+      <div class="module-title">פיקוח אדריכלי</div>
+      <div class="module-desc">תיעוד ביקורי פיקוח, ממצאים ומצב ביצוע לפי פרויקט.</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">בחר פרויקט</div><div class="step-desc">בחר פרויקט פעיל מהסרגל הימני.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">הוסף ביקור פיקוח</div><div class="step-desc">תאריך, שעה, נוכחים, תיאור ממצאים וסטטוס תיקון.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">עדכן סטטוס</div><div class="step-desc">עקוב אחר ממצאים פתוחים ומה בוצע.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">הדפסת דוח פיקוח</div><div class="step-desc">פיקוח ← הדפס → דוח מסודר לפי תאריכים.</div></div></div>
+  </div>
+</section>
+
+<div class="module-sep"></div>
+
+<section id="quantities">
+  <div class="module-header">
+    <div class="module-icon-wrap" style="background:#8e44ad;">📐</div>
+    <div>
+      <div class="module-title">כמויות</div>
+      <div class="module-desc">חישוב כמויות עבודה ואומדן תמחירי לפי פרויקט.</div>
+    </div>
+  </div>
+  <div class="steps">
+    <div class="step"><div class="step-num">1</div><div class="step-content"><div class="step-title">צור פרויקט כמויות</div><div class="step-desc">בחר פרויקט קיים או צור חדש.</div></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-content"><div class="step-title">הוסף סעיפים</div><div class="step-desc">כל סעיף: תיאור, יחידת מידה, כמות ומחיר ליחידה.</div></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-content"><div class="step-title">חישוב אוטומטי</div><div class="step-desc">סה"כ מחושב אוטומטית לכל סעיף ולכל הפרויקט.</div></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-content"><div class="step-title">ייצוא</div><div class="step-desc">הדפסה / ייצוא Excel לשיתוף עם קבלנים.</div></div></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════ -->
+<!-- FOOTER -->
+<!-- ══════════════════════════════════════════ -->
+<div style="margin-top:60px;padding-top:24px;border-top:2px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+  <div>
+    <div style="font-family:'Frank Ruhl Libre',serif;font-size:18px;font-weight:300;color:var(--navy);">Aviv Archidesign Suite</div>
+    <div style="font-size:10px;color:var(--muted);margin-top:3px;">מדריך משתמש · גרסה 2026</div>
+  </div>
+  <div style="font-size:11px;color:var(--muted);">כל הנתונים נשמרים מקומית · פותח עבור משרד Aviv Archidesign</div>
+</div>
+
+</div><!-- /content -->
+</div><!-- /main -->
+
+<script>
+// Active nav highlight on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-item');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 120) current = s.id; });
+  navLinks.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+});
+</script>
+</body>
+</html>
